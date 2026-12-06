@@ -174,3 +174,18 @@
   .service p,.project>p,.process li p,.why-grid p{font-size:14px}
   .contact-details a{grid-template-columns:64px 1fr 16px;gap:8px;font-size:11px}
 }
+
+/* Project case-study imagery */
+.project-visual{isolation:isolate;background:#171715;padding:0}
+.project-image{object-fit:cover;object-position:center;transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s ease;filter:saturate(.88) contrast(1.02)}
+.project-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(21,21,20,.06) 45%,rgba(21,21,20,.76) 100%);pointer-events:none}
+.project:hover .project-image{transform:scale(1.045);filter:saturate(1) contrast(1.03)}
+.project-sample,.project-open{position:absolute;z-index:2;color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.12em;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.project-sample{left:20px;top:18px;padding:8px 10px;border:1px solid rgba(241,237,226,.55);background:rgba(21,21,20,.42);backdrop-filter:blur(8px)}
+.project-open{right:20px;bottom:18px}
+
+@media(max-width:600px){
+  .project-sample,.project-open{font-size:9px}
+  .project-sample{left:14px;top:14px}
+  .project-open{right:14px;bottom:14px}
+}

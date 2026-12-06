@@ -192,10 +192,8 @@
 
 /* Cinematic hero entrance and scroll exit — isolated for easy revision. */
 .hero{
-  opacity:var(--hero-opacity,1);
-  filter:blur(var(--hero-blur,0));
   translate:0 var(--hero-exit-y,0);
-  will-change:opacity,filter,translate;
+  will-change:translate;
 }
 
 html.motion-ready:not(.hero-entered) .header,

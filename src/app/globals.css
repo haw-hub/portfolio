@@ -189,3 +189,61 @@
   .project-sample{left:14px;top:14px}
   .project-open{right:14px;bottom:14px}
 }
+
+/* Cinematic hero entrance and scroll exit — isolated for easy revision. */
+.hero{
+  opacity:var(--hero-opacity,1);
+  filter:blur(var(--hero-blur,0));
+  translate:0 var(--hero-exit-y,0);
+  will-change:opacity,filter,translate;
+}
+
+html.motion-ready:not(.hero-entered) .header,
+html.motion-ready:not(.hero-entered) .eyebrow-row,
+html.motion-ready:not(.hero-entered) .hero-word,
+html.motion-ready:not(.hero-entered) .hero-copy,
+html.motion-ready:not(.hero-entered) .sun,
+html.motion-ready:not(.hero-entered) .portrait,
+html.motion-ready:not(.hero-entered) .availability,
+html.motion-ready:not(.hero-entered) .side-note{
+  opacity:0;
+}
+
+html.motion-ready:not(.hero-entered) .header{translate:0 -22px}
+html.motion-ready:not(.hero-entered) .eyebrow-row{translate:0 18px}
+html.motion-ready:not(.hero-entered) .hero-word{translate:0 72px;clip-path:inset(100% 0 0 0)}
+html.motion-ready:not(.hero-entered) .hero-copy{translate:-22px 28px}
+html.motion-ready:not(.hero-entered) .sun{scale:.72}
+html.motion-ready:not(.hero-entered) .portrait{translate:28px 48px}
+html.motion-ready:not(.hero-entered) .availability{scale:.62}
+html.motion-ready:not(.hero-entered) .side-note{translate:12px 0}
+
+html.motion-ready.hero-entered .header,
+html.motion-ready.hero-entered .eyebrow-row,
+html.motion-ready.hero-entered .hero-word,
+html.motion-ready.hero-entered .hero-copy,
+html.motion-ready.hero-entered .sun,
+html.motion-ready.hero-entered .portrait,
+html.motion-ready.hero-entered .availability,
+html.motion-ready.hero-entered .side-note{
+  opacity:1;
+  translate:0 0;
+}
+
+html.motion-ready.hero-entered .hero-word{clip-path:inset(0 0 0 0)}
+html.motion-ready.hero-entered .sun,
+html.motion-ready.hero-entered .availability{scale:1}
+
+.motion-ready .header{transition:opacity .72s cubic-bezier(.22,1,.36,1) .04s,translate .72s cubic-bezier(.22,1,.36,1) .04s,background .3s,border-color .3s,box-shadow .3s}
+.motion-ready .eyebrow-row{transition:opacity .72s cubic-bezier(.22,1,.36,1) .12s,translate .72s cubic-bezier(.22,1,.36,1) .12s}
+.motion-ready .hero-word{transition:opacity .9s cubic-bezier(.22,1,.36,1) .2s,translate 1.05s cubic-bezier(.16,1,.3,1) .2s,clip-path 1.05s cubic-bezier(.16,1,.3,1) .2s}
+.motion-ready .sun{transition:opacity .8s ease .32s,scale 1.05s cubic-bezier(.16,1,.3,1) .32s}
+.motion-ready .hero-copy{transition:opacity .82s ease .42s,translate .95s cubic-bezier(.22,1,.36,1) .42s}
+.motion-ready .portrait{transition:opacity .9s ease .5s,translate 1.08s cubic-bezier(.16,1,.3,1) .5s}
+.motion-ready .availability{transition:opacity .7s ease .7s,scale .9s cubic-bezier(.34,1.56,.64,1) .7s}
+.motion-ready .side-note{transition:opacity .7s ease .76s,translate .8s cubic-bezier(.22,1,.36,1) .76s}
+
+@media(prefers-reduced-motion:reduce){
+  .hero{opacity:1!important;filter:none!important;translate:none!important}
+  .header,.eyebrow-row,.hero-word,.hero-copy,.sun,.portrait,.availability,.side-note{opacity:1!important;translate:none!important;scale:1!important;clip-path:none!important;transition:none!important}
+}
